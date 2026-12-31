@@ -1,0 +1,6 @@
+del Blink.o startup.o Blink.elf Blink.bin
+arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -c Blink.c -o Blink.o
+arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -c startup.c -o startup.o
+arm-none-eabi-ld -T linker.ld startup.o Blink.o -o Blink.elf
+arm-none-eabi-objcopy -O binary Blink.elf Blink.bin
+arm-none-eabi-objcopy -O ihex Blink.elf Blink.hex
