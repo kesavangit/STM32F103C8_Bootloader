@@ -1,6 +1,0 @@
-del main.o startup.o main.elf main.bin
-arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -c main.c -o main.o
-arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -c startup.c -o startup.o
-arm-none-eabi-ld -T linker.ld startup.o main.o -o main.elf
-arm-none-eabi-objcopy -O binary main.elf main.bin
-arm-none-eabi-objcopy -O ihex main.elf main.hex

@@ -5,7 +5,7 @@ ENTRY(Reset_Handler)  /*Entry Point: tell the debugger/linker where execution lo
 
 MEMORY
 {
-    FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 64K
+    FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 16K         /* deticating only 16kb for Application */
     SRAM  (rwx) : ORIGIN = 0x20000000, LENGTH = 20K
 
 }

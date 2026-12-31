@@ -1,14 +1,34 @@
 #include "STM32.h"
-#include "Clock.h"
-#include "Systick.h"
+
+
+#define APP_ADDRESS  0x08004000UL       //Main application start address
+
+//Simpe Delay function
+void delay(){
+
+    for (volatile int Dtime=0; Dtime < 100000; Dtime++){
+         __asm("nop");  // No operation Instruction for ARM
+    }
+    
+}
+
+typedef void (*pointer_function)(void);
+
+void jump_to_APP(){
+
+    /*function to Jump to main application*/
+
+    uint32_t app_reset = *(volatile uint32_t *)(APP_ADDRESS + 4UL);     //address of applications reset Handler
+
+    pointer_function App_entry = (pointer_function)app_reset;
+
+    App_entry();        //jump to address
+
+}
 
 
 // main function where Program starts after Reset Handler
 int main(void){
-
-    //Configure System clock speed to 72MHZ
-    SystemClock_72MHZ();
-    systic_init();          //enable systick timer
 
     //enbale PORTC clock in APB2 register
     //PORTC Present in 4th bit of APB2 enabler register
@@ -25,20 +45,22 @@ int main(void){
     *gpio_c_crh |= (0x02 << 20);        //make mode bit 20,21 to 10
 
     //Infinite executable loop
-
-    while(1){
+    int i=0;
+    while(i++ < 10){
 
         //Blink the Onboard LED in PIN 13
 
         *gpio_c_ODR |= (1 << PC13);    //make pin13 bit 1 in ODR register to make the PIN13 HIGH
 
-        delay_ms(1000);                                    //simple busy-wait loop
+        delay();                                    //simple busy-wait loop
 
         *gpio_c_ODR &= ~(1 << PC13);   //make only pin13 bit as 0 use & operation, will make the PIN13 LOW
 
-        delay_ms(100);                                    //simple busy-wait loop
+        delay();                                    //simple busy-wait loop
 
     }
+
+    jump_to_APP();
 
 
 }

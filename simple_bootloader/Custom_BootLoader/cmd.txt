@@ -1,0 +1,6 @@
+del Boot_Blink.o boot_Startup.o Boot_Blink.elf Boot_Blink.bin Boot_Blink.hex
+arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -c Boot_Blink.c -o Boot_Blink.o
+arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -c boot_Startup.c -o boot_Startup.o
+arm-none-eabi-ld -T Boot_linker.ld boot_Startup.o Boot_Blink.o -o Boot_Blink.elf
+arm-none-eabi-objcopy -O binary Boot_Blink.elf Boot_Blink.bin
+arm-none-eabi-objcopy -O ihex Boot_Blink.elf Boot_Blink.hex
